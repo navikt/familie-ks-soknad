@@ -18,6 +18,7 @@ import { ESanityFlettefeltverdi, ESanitySteg } from '@typer/sanity/sanity';
 import type { ITekstinnhold } from '@typer/sanity/tekstInnhold';
 import { type ISøknad, initialStateSøknad } from '@typer/søknad';
 import { mapBarnResponsTilBarn } from '@utils/barn';
+import { fjernUkjenteDokumentasjonsbehov } from '@utils/dokumentasjon';
 import { plainTekstHof } from '@utils/sanity';
 import { type Alpha3Code, getName } from 'i18n-iso-countries';
 import {
@@ -190,7 +191,10 @@ export function AppProvider(props: PropsWithChildren) {
 
     const brukMellomlagretVerdi = () => {
         if (mellomlagretVerdi) {
-            settSøknad(mellomlagretVerdi.søknad);
+            settSøknad({
+                ...mellomlagretVerdi.søknad,
+                dokumentasjon: fjernUkjenteDokumentasjonsbehov(mellomlagretVerdi.søknad.dokumentasjon),
+            });
             settSisteUtfylteStegIndex(mellomlagretVerdi.sisteUtfylteStegIndex);
             settDatoSistLagret(mellomlagretVerdi.datoSistLagret);
         }

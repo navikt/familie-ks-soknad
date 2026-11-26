@@ -9,7 +9,6 @@ import { ECustomFileRejectionReasons, useFilopplaster } from './useFilopplaster'
 
 interface IFilopplasterProps {
     dokumentasjon: IDokumentasjon;
-    tillatNyOpplasting?: boolean;
     oppdaterDokumentasjon: (
         dokumentasjonsBehov: Dokumentasjonsbehov,
         opplastedeVedlegg: IVedlegg[],
@@ -17,7 +16,7 @@ interface IFilopplasterProps {
     ) => void;
 }
 
-const Filopplaster: FC<IFilopplasterProps> = ({ dokumentasjon, oppdaterDokumentasjon, tillatNyOpplasting = true }) => {
+const Filopplaster: FC<IFilopplasterProps> = ({ dokumentasjon, oppdaterDokumentasjon }) => {
     const { tekster, plainTekst } = useAppContext();
 
     const dokumentasjonTekster = tekster().DOKUMENTASJON;
@@ -63,27 +62,25 @@ const Filopplaster: FC<IFilopplasterProps> = ({ dokumentasjon, oppdaterDokumenta
             }}
         >
             <VStack gap="space-24">
-                {tillatNyOpplasting && (
-                    <FileUpload.Dropzone
-                        label={plainTekst(dokumentasjonTekster.lastOppFiler)}
-                        description={
-                            <List as="ul" size="small">
-                                <List.Item>{`${plainTekst(dokumentasjonTekster.stottedeFiltyper)} ${STØTTEDE_FILTYPER.join(' ')}`}</List.Item>
-                                <List.Item>{`${plainTekst(dokumentasjonTekster.maksFilstorrelse)} ${MAKS_FILSTØRRELSE_MB} MB`}</List.Item>
-                                <List.Item>{`${plainTekst(dokumentasjonTekster.maksAntallFiler)} ${MAKS_ANTALL_FILER}`}</List.Item>
-                            </List>
-                        }
-                        accept={STØTTEDE_FILTYPER.join(',')}
-                        maxSizeInBytes={MAKS_FILSTØRRELSE_BYTES}
-                        fileLimit={{
-                            max: MAKS_ANTALL_FILER,
-                            current: dokumentasjon.opplastedeVedlegg.length,
-                        }}
-                        // Dersom disabled blir satt til false her vil dette overskrive disabled-staten som blir satt av "fileLimit" prop-en. Derfor settes den til undefined slik at "fileLimit" fungerer som forventet.
-                        disabled={filerUnderOpplastning.length > 0 ? true : undefined}
-                        onSelect={nyeFiler => leggTilVedlegg(nyeFiler)}
-                    />
-                )}
+                <FileUpload.Dropzone
+                    label={plainTekst(dokumentasjonTekster.lastOppFiler)}
+                    description={
+                        <List as="ul" size="small">
+                            <List.Item>{`${plainTekst(dokumentasjonTekster.stottedeFiltyper)} ${STØTTEDE_FILTYPER.join(' ')}`}</List.Item>
+                            <List.Item>{`${plainTekst(dokumentasjonTekster.maksFilstorrelse)} ${MAKS_FILSTØRRELSE_MB} MB`}</List.Item>
+                            <List.Item>{`${plainTekst(dokumentasjonTekster.maksAntallFiler)} ${MAKS_ANTALL_FILER}`}</List.Item>
+                        </List>
+                    }
+                    accept={STØTTEDE_FILTYPER.join(',')}
+                    maxSizeInBytes={MAKS_FILSTØRRELSE_BYTES}
+                    fileLimit={{
+                        max: MAKS_ANTALL_FILER,
+                        current: dokumentasjon.opplastedeVedlegg.length,
+                    }}
+                    // Dersom disabled blir satt til false her vil dette overskrive disabled-staten som blir satt av "fileLimit" prop-en. Derfor settes den til undefined slik at "fileLimit" fungerer som forventet.
+                    disabled={filerUnderOpplastning.length > 0 ? true : undefined}
+                    onSelect={nyeFiler => leggTilVedlegg(nyeFiler)}
+                />
 
                 {(dokumentasjon.opplastedeVedlegg.length > 0 || filerUnderOpplastning.length > 0) && (
                     <VStack gap="space-8">
@@ -136,7 +133,7 @@ const Filopplaster: FC<IFilopplasterProps> = ({ dokumentasjon, oppdaterDokumenta
                                     }}
                                     error={feilmeldinger[fil.reasons[0]]}
                                     button={
-                                        tillatNyOpplasting && fil.reasons[0] === ECustomFileRejectionReasons.UKJENT_FEIL
+                                        fil.reasons[0] === ECustomFileRejectionReasons.UKJENT_FEIL
                                             ? {
                                                   action: 'retry',
                                                   onClick: () => prøvOpplastingAvAvvistFilPåNytt(fil),

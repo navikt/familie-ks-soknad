@@ -22,9 +22,14 @@ export const genererInitiellDokumentasjon = (dokumentasjonsbehov: Dokumentasjons
 });
 
 export const erDokumentasjonRelevant = (dokumentasjon: IDokumentasjon): boolean =>
-    dokumentasjon.dokumentasjonsbehov === Dokumentasjonsbehov.ANNEN_DOKUMENTASJON ||
-    dokumentasjon.gjelderForSøker ||
-    dokumentasjon.gjelderForBarnId.length > 0;
+    dokumentasjon.gjelderForSøker || dokumentasjon.gjelderForBarnId.length > 0;
+
+const kjenteDokumentasjonsbehov: string[] = Object.values(Dokumentasjonsbehov);
+
+// Søknader mellomlagret før ANNEN_DOKUMENTASJON ble fjernet har en slik post fra initialStateSøknad.
+// Uten filteret lister 46-timersryddingen vedleggene i advarselen om utløpte filer.
+export const fjernUkjenteDokumentasjonsbehov = (dokumentasjon: IDokumentasjon[]): IDokumentasjon[] =>
+    dokumentasjon.filter(dok => kjenteDokumentasjonsbehov.includes(dok.dokumentasjonsbehov));
 
 export const hentRelevateDokumentasjoner = (dokumentasjon: IDokumentasjon[]) =>
     dokumentasjon.filter(dokumentasjon => erDokumentasjonRelevant(dokumentasjon));

@@ -1,4 +1,4 @@
-import { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
+import type { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
 import type { LocaleRecordBlock } from '@common/typer/locale';
 import TekstBlock from '@components/Felleskomponenter/TekstBlock';
 import { useAppContext } from '@context/AppContext';
@@ -60,13 +60,6 @@ const LastOppVedlegg: FC<Props> = ({ dokumentasjon, oppdaterDokumentasjon }) => 
     );
 
     const dokumentasjonsbeskrivelse = dokumentasjonsbehovTilBeskrivelseSanityApiNavn(dokumentasjon.dokumentasjonsbehov);
-    const erAnnenDokumentasjon = dokumentasjon.dokumentasjonsbehov === Dokumentasjonsbehov.ANNEN_DOKUMENTASJON;
-
-    if (erAnnenDokumentasjon && dokumentasjon.opplastedeVedlegg.length === 0) {
-        return null;
-    }
-
-    const skalViseFilopplaster = erAnnenDokumentasjon || !dokumentasjon.harSendtInn;
 
     return (
         <FormSummary>
@@ -74,7 +67,7 @@ const LastOppVedlegg: FC<Props> = ({ dokumentasjon, oppdaterDokumentasjon }) => 
                 <FormSummary.Heading level="3">{plainTekst(tittel, { barnetsNavn: barnasNavn })}</FormSummary.Heading>
             </FormSummary.Header>
             <VStack gap="space-24" paddingInline="space-24" paddingBlock="space-20 space-24">
-                {!erAnnenDokumentasjon && dokumentasjonsbeskrivelse && (
+                {dokumentasjonsbeskrivelse && (
                     <div>
                         <TekstBlock
                             block={dokumentasjonTekster[dokumentasjonsbeskrivelse]}
@@ -84,25 +77,19 @@ const LastOppVedlegg: FC<Props> = ({ dokumentasjon, oppdaterDokumentasjon }) => 
                     </div>
                 )}
 
-                {dokumentasjon.dokumentasjonsbehov !== Dokumentasjonsbehov.ANNEN_DOKUMENTASJON && (
-                    <Checkbox
-                        aria-label={`${plainTekst(
-                            dokumentasjonTekster.sendtInnTidligere
-                        )} (${plainTekst(tittel, { barnetsNavn: barnasNavn })})`}
-                        checked={dokumentasjon.harSendtInn}
-                        onChange={settHarSendtInnTidligere}
-                    >
-                        {plainTekst(dokumentasjonTekster.sendtInnTidligere)}
-                    </Checkbox>
-                )}
+                <Checkbox
+                    aria-label={`${plainTekst(
+                        dokumentasjonTekster.sendtInnTidligere
+                    )} (${plainTekst(tittel, { barnetsNavn: barnasNavn })})`}
+                    checked={dokumentasjon.harSendtInn}
+                    onChange={settHarSendtInnTidligere}
+                >
+                    {plainTekst(dokumentasjonTekster.sendtInnTidligere)}
+                </Checkbox>
 
-                {skalViseFilopplaster && (
+                {!dokumentasjon.harSendtInn && (
                     <div>
-                        <Filopplaster
-                            dokumentasjon={dokumentasjon}
-                            oppdaterDokumentasjon={oppdaterDokumentasjon}
-                            tillatNyOpplasting={!erAnnenDokumentasjon}
-                        />
+                        <Filopplaster dokumentasjon={dokumentasjon} oppdaterDokumentasjon={oppdaterDokumentasjon} />
                     </div>
                 )}
             </VStack>
