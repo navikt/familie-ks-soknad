@@ -96,6 +96,7 @@ updates:
           - "jsdom"
           - "msw"
           - "playwright"
+          - "@playwright/test"
           - "vitest"
           - "vitest-mock-extended"
       security-updates:

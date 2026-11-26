@@ -62,6 +62,8 @@ kall til backend og Sanity besvares av msw-handlers (`mocks/handlers.ts`, `playw
 Testene bruker et øyeblikksbilde av tekstene i Sanity (`playwright/testdata/sanity-dokumenter.json`).
 Kjør `pnpm hent-sanity-dokumenter` for å oppdatere det.
 
+Testene kjører i CI på PR-er. Rapporten ligger som artefakten `playwright-rapport` på kjøringen.
+
 Felles hjelpefunksjoner for å fylle ut søknaden ligger i `playwright/søknad.ts`, f.eks. `gåTilSteg(page, Steg.Oppsummering)`
 som fyller ut en ordinær søknad fram til valgt steg.
 Bruk `apiMock.use(...)` for å overstyre et endepunkt i én test, og fixturen `mellomlager` for tester som trenger at
@@ -72,6 +74,17 @@ Appen bygges hos github actions, og gir beskjed til nais deploy om å deployere 
 
 # Tekster
 Tekster hentes fra Sanity. Se [repo](https://github.com/navikt/familie-baks-soknad-sanity) og [Sanity studio](https://familie-baks-soknad.sanity.studio/production/structure)
+
+## Nye og endrede tekster
+Appen leser tekstene fra produksjonsdatasettet i Sanity i alle miljøer, også lokalt. Rekkefølgen er derfor:
+- **Ny tekst:** publiser dokumentet i prod først (ingen kode leser det ennå), kjør `pnpm hent-sanity-dokumenter`, og
+  legg koden, øyeblikksbildet og testene i samme PR.
+- **Eksisterende tekst som trenger ny kode** (f.eks. et nytt flettefelt): koden først, så teksten.
+- **Tekst som skal bort:** fjern koden først, så dokumentet.
+
+Playwright fanger en manglende tekst når steget krasjer, når innsendingen feiler eller når en test ser etter
+teksten. Ellers blir en manglende `<TekstBlock>`-tekst tom uten feil. Åpne derfor stegene der tekstene er endret,
+og se at ingen tekst mangler.
 
 # Feature toggles (Unleash)
 
