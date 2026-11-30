@@ -1,5 +1,7 @@
 import { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
+import type { LocaleRecordBlock } from '@common/typer/locale';
 import type { IDokumentasjon } from '@typer/dokumentasjon';
+import type { ITekstinnhold } from '@typer/sanity/tekstInnhold';
 
 export const formaterFilstørrelse = (bytes: number, decimals = 2) => {
     if (bytes === 0) return '0 Bytes';
@@ -33,3 +35,7 @@ export const fjernUkjenteDokumentasjonsbehov = (dokumentasjon: IDokumentasjon[])
 
 export const hentRelevateDokumentasjoner = (dokumentasjon: IDokumentasjon[]) =>
     dokumentasjon.filter(dokumentasjon => erDokumentasjonRelevant(dokumentasjon));
+
+// Teksten vises i PDF-en når søknaden ikke har vedlegg. Mangler den i Sanity, sendes søknaden uten den.
+export const ingenVedleggTekstTilPdf = (tekster: ITekstinnhold): LocaleRecordBlock[] =>
+    tekster.DOKUMENTASJON.ingenVedlegg ? [tekster.DOKUMENTASJON.ingenVedlegg] : [];
