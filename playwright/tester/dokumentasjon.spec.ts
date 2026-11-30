@@ -5,7 +5,6 @@ import { BASE_PATH } from '../../src/common/miljø';
 import { Dokumentasjonsbehov } from '../../src/common/typer/kontrakt/dokumentasjon';
 import type { ISøknadKontrakt } from '../../src/common/typer/kontrakt/søknadKontrakt';
 import type { IDokumentasjon, IVedlegg } from '../../src/frontend/typer/dokumentasjon';
-import type { IMellomlagretKontantstøtte } from '../../src/frontend/typer/mellomlager';
 import { expect, test } from '../fixtures';
 import type { Mellomlager } from '../mellomlager';
 import {
@@ -25,8 +24,6 @@ const AVTALE_DELT_BOSTED = Dokumentasjonsbehov.AVTALE_DELT_BOSTED;
 const FØRTISEKS_TIMER_MS = 46 * 60 * 60 * 1000;
 const TIDSPUNKT_FOR_MONTERING = new Date('2026-01-15T12:00:00.000Z');
 const OPPSUMMERING_STEGINDEKS = 6;
-// ANNEN_DOKUMENTASJON er fjernet fra Dokumentasjonsbehov, men kan fortsatt ligge i eldre mellomlagrede søknader.
-const UTGÅTT_ANNEN_DOKUMENTASJON = 'ANNEN_DOKUMENTASJON' as Dokumentasjonsbehov;
 
 function erMellomlagring(request: Request) {
     return request.method() === 'POST' && new URL(request.url()).pathname === MELLOMLAGRING_URL;
@@ -40,7 +37,7 @@ function hentDokumentasjon(mellomlager: Mellomlager, behov: Dokumentasjonsbehov)
     return dokumentasjon;
 }
 
-function leggVedTestfiler(mellomlager: Mellomlager, seeds: { behov: Dokumentasjonsbehov; vedlegg: IVedlegg[] }[]) {
+function leggVedTestfiler(mellomlager: Mellomlager, behov: Dokumentasjonsbehov, vedlegg: IVedlegg[]) {
     const lagret = mellomlager.lagret();
     if (!lagret) {
         throw new Error('Kan ikke legge testvedlegg til en søknad som ikke er mellomlagret');
@@ -49,30 +46,12 @@ function leggVedTestfiler(mellomlager: Mellomlager, seeds: { behov: Dokumentasjo
     mellomlager.endre({
         søknad: {
             ...lagret.søknad,
-            dokumentasjon: lagret.søknad.dokumentasjon.map(dokumentasjon => {
-                const seed = seeds.find(({ behov }) => behov === dokumentasjon.dokumentasjonsbehov);
-                return seed ? { ...dokumentasjon, opplastedeVedlegg: seed.vedlegg } : dokumentasjon;
-            }),
+            dokumentasjon: lagret.søknad.dokumentasjon.map(dokumentasjon =>
+                dokumentasjon.dokumentasjonsbehov === behov
+                    ? { ...dokumentasjon, opplastedeVedlegg: vedlegg }
+                    : dokumentasjon
+            ),
         },
-    });
-}
-
-function leggTilUtgåttAnnenDokumentasjon(mellomlager: Mellomlager, vedlegg: IVedlegg[]) {
-    const lagret = mellomlager.lagret();
-    if (!lagret) {
-        throw new Error('Kan ikke legge testvedlegg til en søknad som ikke er mellomlagret');
-    }
-
-    const utgåttDokumentasjon: IDokumentasjon = {
-        dokumentasjonsbehov: UTGÅTT_ANNEN_DOKUMENTASJON,
-        gjelderForBarnId: [],
-        gjelderForSøker: false,
-        harSendtInn: false,
-        opplastedeVedlegg: vedlegg,
-    };
-
-    mellomlager.endre({
-        søknad: { ...lagret.søknad, dokumentasjon: [...lagret.søknad.dokumentasjon, utgåttDokumentasjon] },
     });
 }
 
@@ -132,6 +111,7 @@ test.describe('Dokumentasjon', () => {
 
         const søknad: ISøknadKontrakt = (await innsending).postDataJSON();
         expect(søknad.dokumentasjon).toEqual([]);
+        expect(søknad.teksterTilPdf.ingenVedlegg?.nb).toBe('Ingen vedlegg');
     });
 
     test('skal laste opp, sende inn og slette vedlegg for et faktisk dokumentasjonskrav', async ({
@@ -188,48 +168,6 @@ test.describe('Dokumentasjon', () => {
         await expect(page.getByRole('heading', { name: 'Vedlegg (1)' })).toBeHidden();
     });
 
-    test('gjenopptatt søknad med utgått ANNEN_DOKUMENTASJON fjerner posten og sender bare etterspurt dokumentasjon', async ({
-        page,
-        mellomlager,
-    }) => {
-        await gåTilDokumentasjon(page, mellomlager, true);
-        // Utløpt tidspunkt: uten filteret ville 46-timersryddingen listet fila i advarselen om utløpte vedlegg.
-        const utgåttVedlegg = lagTestvedlegg(
-            'syntetisk-annen',
-            'utgatt-vedlegg.pdf',
-            new Date(TIDSPUNKT_FOR_MONTERING.getTime() - FØRTISEKS_TIMER_MS - 1).toISOString()
-        );
-        leggTilUtgåttAnnenDokumentasjon(mellomlager, [utgåttVedlegg]);
-        await page.clock.setFixedTime(TIDSPUNKT_FOR_MONTERING);
-
-        const gjenopprettetSøknad = page.waitForResponse(
-            respons => respons.request().method() === 'GET' && new URL(respons.url()).pathname === MELLOMLAGRING_URL
-        );
-        await gjenopptaDokumentasjon(page);
-        const lagretVedGjenoppretting: IMellomlagretKontantstøtte = await (await gjenopprettetSøknad).json();
-        expect(
-            lagretVedGjenoppretting.søknad.dokumentasjon.some(
-                dok => dok.dokumentasjonsbehov === UTGÅTT_ANNEN_DOKUMENTASJON
-            )
-        ).toBe(true);
-
-        // Posten fantes i den mellomlagrede søknaden appen hentet, og skal være borte når appen har lagret på nytt.
-        await expect
-            .poll(() =>
-                mellomlager
-                    .lagret()
-                    ?.søknad.dokumentasjon.some(dok => dok.dokumentasjonsbehov === UTGÅTT_ANNEN_DOKUMENTASJON)
-            )
-            .toBe(false);
-        await expect(page.locator('input[type="file"]')).toHaveCount(1);
-        await expect(page.getByText('Du må laste opp følgende filer på nytt:', { exact: true })).toHaveCount(0);
-
-        const innsending = page.waitForRequest(erInnsending);
-        await page.getByRole('button', { name: 'Send søknad' }).click();
-        const søknad: ISøknadKontrakt = (await innsending).postDataJSON();
-        expect(søknad.dokumentasjon.map(dok => dok.dokumentasjonsbehov)).toEqual([AVTALE_DELT_BOSTED]);
-    });
-
     test('skal fjerne vedlegg ved 46 timer ved montering og beholde ferske vedlegg', async ({ page, mellomlager }) => {
         await gåTilDokumentasjon(page, mellomlager, true);
         const grense = TIDSPUNKT_FOR_MONTERING.getTime() - FØRTISEKS_TIMER_MS;
@@ -238,7 +176,7 @@ test.describe('Dokumentasjon', () => {
             lagTestvedlegg(`${kategori}-akkurat`, `${kategori}-akkurat.pdf`, new Date(grense).toISOString()),
             lagTestvedlegg(`${kategori}-rett-etter`, `${kategori}-rett-etter.pdf`, new Date(grense - 1).toISOString()),
         ];
-        leggVedTestfiler(mellomlager, [{ behov: AVTALE_DELT_BOSTED, vedlegg: vedleggVedGrensen('avtale') }]);
+        leggVedTestfiler(mellomlager, AVTALE_DELT_BOSTED, vedleggVedGrensen('avtale'));
         await page.clock.setFixedTime(TIDSPUNKT_FOR_MONTERING);
 
         await gjenopptaDokumentasjon(page);

@@ -8,7 +8,7 @@ import type { ISøker } from '@typer/person';
 import { ESanitySivilstandApiKey } from '@typer/sanity/sanity';
 import type { ITekstinnhold } from '@typer/sanity/tekstInnhold';
 import type { ISøknad } from '@typer/søknad';
-import { erDokumentasjonRelevant, ingenVedleggTekstTilPdf } from '@utils/dokumentasjon';
+import { erDokumentasjonRelevant } from '@utils/dokumentasjon';
 import { sivilstandTilSanitySivilstandApiKey } from '@utils/språk';
 import { jaNeiSvarTilSpråkId } from '@utils/spørsmål';
 
@@ -112,7 +112,7 @@ export const dataISøknadKontraktFormat = (
                 tekster.FELLES.frittståendeOrd.av,
                 tekster.FELLES.frittståendeOrd.soeker,
                 tekster.DOKUMENTASJON.sendtInnTidligere,
-                ...ingenVedleggTekstTilPdf(tekster),
+                tekster.DOKUMENTASJON.ingenVedlegg,
                 ...Object.values(ESvar).map(svar => jaNeiSvarTilSpråkId(svar, tekster.FELLES.frittståendeOrd)),
             ].reduce(
                 (map, sanityDok: LocaleRecordBlock | LocaleRecordString) => ({

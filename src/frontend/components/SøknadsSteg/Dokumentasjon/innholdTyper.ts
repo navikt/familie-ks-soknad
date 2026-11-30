@@ -12,8 +12,7 @@ export type IDokumentasjonTekstinnhold = {
     vedleggskravTittel: LocaleRecordBlock;
     vedleggskrav: LocaleRecordBlock;
     ingenVedleggskravTittel: LocaleRecordBlock;
-    // Valgfri: teksten til PDF-en kan mangle i Sanity, se ingenVedleggTekstTilPdf.
-    ingenVedlegg?: LocaleRecordBlock;
+    ingenVedlegg: LocaleRecordBlock;
     manglerDokumentasjonSpoersmaalTittel: LocaleRecordBlock;
     manglerDokumentasjonSpoersmaal: LocaleRecordBlock;
 } & {
