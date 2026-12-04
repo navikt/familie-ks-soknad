@@ -1,4 +1,3 @@
-import { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
 import BlokkerTilbakeKnappModal from '@components/Felleskomponenter/BlokkerTilbakeKnappModal/BlokkerTilbakeKnappModal';
 import Steg from '@components/Felleskomponenter/Steg/Steg';
 import TekstBlock from '@components/Felleskomponenter/TekstBlock';
@@ -29,7 +28,6 @@ const Kvittering: FC = () => {
     const allNødvendigDokumentasjonErLastetOpp = useRef(
         !søknad.dokumentasjon.find(
             dokumentasjon =>
-                dokumentasjon.dokumentasjonsbehov !== Dokumentasjonsbehov.ANNEN_DOKUMENTASJON &&
                 erDokumentasjonRelevant(dokumentasjon) &&
                 !(dokumentasjon.harSendtInn || dokumentasjon.opplastedeVedlegg.length > 0)
         )

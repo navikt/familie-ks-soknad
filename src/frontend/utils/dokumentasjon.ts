@@ -1,4 +1,4 @@
-import { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
+import type { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
 import type { IDokumentasjon } from '@typer/dokumentasjon';
 
 export const formaterFilstørrelse = (bytes: number, decimals = 2) => {
@@ -22,9 +22,7 @@ export const genererInitiellDokumentasjon = (dokumentasjonsbehov: Dokumentasjons
 });
 
 export const erDokumentasjonRelevant = (dokumentasjon: IDokumentasjon): boolean =>
-    dokumentasjon.dokumentasjonsbehov === Dokumentasjonsbehov.ANNEN_DOKUMENTASJON ||
-    dokumentasjon.gjelderForSøker ||
-    dokumentasjon.gjelderForBarnId.length > 0;
+    dokumentasjon.gjelderForSøker || dokumentasjon.gjelderForBarnId.length > 0;
 
 export const hentRelevateDokumentasjoner = (dokumentasjon: IDokumentasjon[]) =>
     dokumentasjon.filter(dokumentasjon => erDokumentasjonRelevant(dokumentasjon));

@@ -372,15 +372,6 @@ export const testdata4: TilKontraktTestData = {
                 harSendtInn: false,
                 opplastedeVedlegg: [],
             },
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                tittelSpråkId: 'dokumentasjon.annendokumentasjon.vedleggtittel',
-                beskrivelseSpråkId: 'dokumentasjon.annendokumentasjon.utvidet.informasjon',
-                gjelderForBarnId: [],
-                gjelderForSøker: false,
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-            },
         ],
         søker: {
             navn: 'Voksen Voksnessen',
@@ -2119,16 +2110,6 @@ export const testdata4: TilKontraktTestData = {
                     en: 'Confirmation from the Child Welfare Service (barnevernet)',
                     nb: 'Bekreftelse fra barnevernet',
                     nn: 'Stadfesting frå barnevernet',
-                },
-            },
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-                dokumentasjonSpråkTittel: {
-                    en: 'Other documentation',
-                    nb: 'Annen dokumentasjon',
-                    nn: 'Anna dokumentasjon',
                 },
             },
         ],
