@@ -1,4 +1,4 @@
-import { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
+import type { Dokumentasjonsbehov } from '@common/typer/kontrakt/dokumentasjon';
 import { Feilside } from '@components/Felleskomponenter/Feilside/Feilside';
 import PictureScanningGuide from '@components/Felleskomponenter/PictureScanningGuide/PictureScanningGuide';
 import Steg from '@components/Felleskomponenter/Steg/Steg';
@@ -14,7 +14,7 @@ import { RessursStatus } from '@navikt/familie-typer';
 import { Typografi } from '@typer/common';
 import type { IDokumentasjon, IVedlegg } from '@typer/dokumentasjon';
 import { ESanitySteg } from '@typer/sanity/sanity';
-import { erDokumentasjonRelevant } from '@utils/dokumentasjon';
+import { hentRelevateDokumentasjoner } from '@utils/dokumentasjon';
 import { slåSammen } from '@utils/slåSammen';
 import { add, isBefore } from 'date-fns';
 import { type FC, useState } from 'react';
@@ -67,34 +67,26 @@ const Dokumentasjon: FC = () => {
     const stegTekster = tekster()[ESanitySteg.DOKUMENTASJON];
     const frittståendeOrdTekster = tekster()[ESanitySteg.FELLES].frittståendeOrd;
 
-    const relevateDokumentasjoner = søknad.dokumentasjon.filter(dokumentasjon =>
-        erDokumentasjonRelevant(dokumentasjon)
-    );
+    const relevateDokumentasjoner = hentRelevateDokumentasjoner(søknad.dokumentasjon);
 
-    const relevateDokumentasjonerUtenAnnenDokumentasjon = relevateDokumentasjoner.filter(
-        dokumentasjon => dokumentasjon.dokumentasjonsbehov !== Dokumentasjonsbehov.ANNEN_DOKUMENTASJON
-    );
+    const brukerHarVedleggskrav = relevateDokumentasjoner.length > 0;
 
-    const brukerHarVedleggskrav = relevateDokumentasjonerUtenAnnenDokumentasjon.length > 0;
+    const vedleggOppsummering: IVedleggOppsummering[] = relevateDokumentasjoner.map(dokumentasjon => {
+        const barnDokGjelderFor = søknad.barnInkludertISøknaden.filter(barn =>
+            dokumentasjon.gjelderForBarnId.find(id => id === barn.id)
+        );
+        const barnasNavn = slåSammen(
+            barnDokGjelderFor.map(barn => barn.navn),
+            plainTekst,
+            frittståendeOrdTekster
+        );
 
-    const vedleggOppsummering: IVedleggOppsummering[] = relevateDokumentasjonerUtenAnnenDokumentasjon.map(
-        dokumentasjon => {
-            const barnDokGjelderFor = søknad.barnInkludertISøknaden.filter(barn =>
-                dokumentasjon.gjelderForBarnId.find(id => id === barn.id)
-            );
-            const barnasNavn = slåSammen(
-                barnDokGjelderFor.map(barn => barn.navn),
-                plainTekst,
-                frittståendeOrdTekster
-            );
-
-            return {
-                skalVises: true,
-                dokumentasjonsbehov: dokumentasjon.dokumentasjonsbehov,
-                flettefeltVerdier: { barnetsNavn: barnasNavn },
-            };
-        }
-    );
+        return {
+            skalVises: true,
+            dokumentasjonsbehov: dokumentasjon.dokumentasjonsbehov,
+            flettefeltVerdier: { barnetsNavn: barnasNavn },
+        };
+    });
 
     return (
         <Steg

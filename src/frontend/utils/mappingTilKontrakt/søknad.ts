@@ -112,6 +112,7 @@ export const dataISøknadKontraktFormat = (
                 tekster.FELLES.frittståendeOrd.av,
                 tekster.FELLES.frittståendeOrd.soeker,
                 tekster.DOKUMENTASJON.sendtInnTidligere,
+                tekster.DOKUMENTASJON.ingenVedlegg,
                 ...Object.values(ESvar).map(svar => jaNeiSvarTilSpråkId(svar, tekster.FELLES.frittståendeOrd)),
             ].reduce(
                 (map, sanityDok: LocaleRecordBlock | LocaleRecordString) => ({

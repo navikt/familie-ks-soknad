@@ -233,15 +233,6 @@ export const testdata1: TilKontraktTestData = {
                 harSendtInn: false,
                 opplastedeVedlegg: [],
             },
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                tittelSpråkId: 'dokumentasjon.annendokumentasjon.vedleggtittel',
-                beskrivelseSpråkId: null,
-                gjelderForBarnId: [],
-                gjelderForSøker: false,
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-            },
         ],
         søker: {
             navn: 'Voksen Voksnessen',
@@ -784,18 +775,7 @@ export const testdata1: TilKontraktTestData = {
                 },
             },
         },
-        dokumentasjon: [
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-                dokumentasjonSpråkTittel: {
-                    en: 'Other documentation',
-                    nb: 'Annen dokumentasjon',
-                    nn: 'Anna dokumentasjon',
-                },
-            },
-        ],
+        dokumentasjon: [],
         teksterUtenomSpørsmål: {
             'hvilkebarn.barn.bosted.adressesperre': {
                 en: 'The child is registered with a blocked address.',

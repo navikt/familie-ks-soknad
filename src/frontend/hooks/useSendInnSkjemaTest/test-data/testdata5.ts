@@ -414,15 +414,6 @@ export const testdata5: TilKontraktTestData = {
                     },
                 ],
             },
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                tittelSpråkId: 'dokumentasjon.annendokumentasjon.vedleggtittel',
-                beskrivelseSpråkId: 'dokumentasjon.annendokumentasjon.utvidet.informasjon',
-                gjelderForBarnId: [],
-                gjelderForSøker: false,
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-            },
         ],
         søker: {
             navn: 'Voksen Voksnessen',
@@ -1464,16 +1455,6 @@ export const testdata5: TilKontraktTestData = {
                     en: 'Confirmation that child lives with you',
                     nb: 'Bekreftelse på at barn bor sammen med deg',
                     nn: 'Stadfesting på at barn bur saman med deg',
-                },
-            },
-            {
-                dokumentasjonsbehov: 'ANNEN_DOKUMENTASJON',
-                harSendtInn: false,
-                opplastedeVedlegg: [],
-                dokumentasjonSpråkTittel: {
-                    en: 'Other documentation',
-                    nb: 'Annen dokumentasjon',
-                    nn: 'Anna dokumentasjon',
                 },
             },
         ],

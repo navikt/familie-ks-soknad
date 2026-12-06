@@ -6,7 +6,6 @@ export enum Dokumentasjonsbehov {
     ADOPSJON_DATO = 'ADOPSJON_DATO',
     BOR_FAST_MED_SØKER = 'BOR_FAST_MED_SØKER',
     BEKREFTELESE_PÅ_BARNEHAGEPLASS = 'BEKREFTELESE_PÅ_BARNEHAGEPLASS',
-    ANNEN_DOKUMENTASJON = 'ANNEN_DOKUMENTASJON',
 }
 
 export interface ISøknadKontraktVedlegg {
