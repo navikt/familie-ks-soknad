@@ -26,8 +26,12 @@ export const doProxy = (targetUrl: string): RequestHandler => {
         secure: true,
         on: {
             proxyReq: restream,
-            error: (err: Error, _req: Request, _res: Response | Socket) => {
+            error: (err: Error, _req: Request, res: Response | Socket) => {
                 logger.error({ err }, 'Feil under proxy til apiet');
+                if ('writeHead' in res && !res.headersSent) {
+                    res.writeHead(502);
+                }
+                res.end();
             },
         },
     });
