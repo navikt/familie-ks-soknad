@@ -4,6 +4,7 @@ import { createProxyMiddleware } from 'http-proxy-middleware';
 import { v4 as uuid } from 'uuid';
 
 import { erLokalt } from '../../common/miljø.js';
+import { logger } from '../logger.js';
 
 import { AUTHORIZATION_HEADER } from './tokenProxy.js';
 
@@ -25,6 +26,13 @@ export const doProxy = (targetUrl: string): RequestHandler => {
         on: {
             proxyReq: restream,
         },
+        plugins: [
+            proxyServer => {
+                proxyServer.on('error', err => {
+                    logger.error({ err }, 'Feil under proxy til apiet');
+                });
+            },
+        ],
     });
 };
 
