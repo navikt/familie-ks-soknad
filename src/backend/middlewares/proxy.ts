@@ -1,11 +1,9 @@
 import type { ClientRequest } from 'node:http';
-import type { Socket } from 'node:net';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { v4 as uuid } from 'uuid';
 
 import { erLokalt } from '../../common/miljø.js';
-import { logger } from '../logger.js';
 
 import { AUTHORIZATION_HEADER } from './tokenProxy.js';
 
@@ -26,13 +24,6 @@ export const doProxy = (targetUrl: string): RequestHandler => {
         secure: true,
         on: {
             proxyReq: restream,
-            error: (err: Error, _req: Request, res: Response | Socket) => {
-                logger.error({ err }, 'Feil under proxy til apiet');
-                if ('writeHead' in res && !res.headersSent) {
-                    res.writeHead(502);
-                }
-                res.end();
-            },
         },
     });
 };
