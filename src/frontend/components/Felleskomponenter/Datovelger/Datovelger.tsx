@@ -100,7 +100,9 @@ const Datovelger: FC<DatoVelgerProps> = ({
                     error={!!(felt.feilmelding && skjema.visFeilmeldinger)}
                 />
             </DatePicker>
-            {skjema.visFeilmeldinger && <ErrorMessage showIcon>{felt.feilmelding}</ErrorMessage>}
+            {skjema.visFeilmeldinger && felt.valideringsstatus === 'FEIL' && (
+                <ErrorMessage showIcon>{felt.feilmelding}</ErrorMessage>
+            )}
         </div>
     ) : null;
 };
