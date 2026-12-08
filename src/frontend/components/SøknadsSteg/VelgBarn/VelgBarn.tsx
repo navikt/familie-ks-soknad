@@ -10,6 +10,7 @@ import Barnekort from './Barnekort/Barnekort';
 import type { IVelgBarnTekstinnhold } from './innholdTyper';
 import LeggTilBarnModal from './LeggTilBarn/LeggTilBarnModal';
 import { NyttBarnKort } from './LeggTilBarn/NyttBarnKort';
+import { VelgBarnFeilmeldingId } from './spørsmål';
 import { useVelgBarn } from './useVelgBarn';
 
 const VelgBarn: FC = () => {
@@ -75,7 +76,9 @@ const VelgBarn: FC = () => {
                             {skjema.visFeilmeldinger &&
                                 skjema.felter.barnMedISøknad.valideringsstatus === 'FEIL' &&
                                 !!skjema.felter.barnMedISøknad.feilmelding && (
-                                    <ErrorMessage showIcon>{skjema.felter.barnMedISøknad.feilmelding}</ErrorMessage>
+                                    <ErrorMessage id={VelgBarnFeilmeldingId} showIcon>
+                                        {skjema.felter.barnMedISøknad.feilmelding}
+                                    </ErrorMessage>
                                 )}
                         </FormSummary.Answers>
                     </FormSummary>

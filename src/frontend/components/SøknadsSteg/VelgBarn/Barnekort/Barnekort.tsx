@@ -9,6 +9,7 @@ import { ESanitySteg } from '@typer/sanity/sanity';
 import { hentBostedSpråkId } from '@utils/språk';
 import { formaterFnr, uppercaseFørsteBokstav } from '@utils/visning';
 import type { FC } from 'react';
+import { VelgBarnFeilmeldingId } from '../spørsmål';
 
 interface IBarnekortProps {
     velgBarnCallback: (barn: IBarn, barnMedISøknad: boolean) => void;
@@ -85,6 +86,7 @@ const Barnekort: FC<IBarnekortProps> = ({
                             aria-label={`${plainTekst(soekOmYtelseForBarnetSjekkboks)} ${barn.navn}`}
                             onChange={() => velgBarnCallback(barn, erMedISøknad)}
                             error={visFeilmelding}
+                            aria-describedby={visFeilmelding ? VelgBarnFeilmeldingId : undefined}
                         >
                             <TekstBlock block={soekOmYtelseForBarnetSjekkboks} />
                         </Checkbox>
