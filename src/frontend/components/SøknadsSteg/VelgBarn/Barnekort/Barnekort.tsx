@@ -15,9 +15,16 @@ interface IBarnekortProps {
     barn: IBarn;
     barnSomSkalVæreMed: IBarn[];
     fjernBarnCallback: (ident: string) => void;
+    visFeilmelding: boolean;
 }
 
-const Barnekort: FC<IBarnekortProps> = ({ barn, velgBarnCallback, barnSomSkalVæreMed, fjernBarnCallback }) => {
+const Barnekort: FC<IBarnekortProps> = ({
+    barn,
+    velgBarnCallback,
+    barnSomSkalVæreMed,
+    fjernBarnCallback,
+    visFeilmelding,
+}) => {
     const {
         søknad: { barnRegistrertManuelt },
         tekster,
@@ -77,6 +84,7 @@ const Barnekort: FC<IBarnekortProps> = ({ barn, velgBarnCallback, barnSomSkalVæ
                             checked={erMedISøknad}
                             aria-label={`${plainTekst(soekOmYtelseForBarnetSjekkboks)} ${barn.navn}`}
                             onChange={() => velgBarnCallback(barn, erMedISøknad)}
+                            error={visFeilmelding}
                         >
                             <TekstBlock block={soekOmYtelseForBarnetSjekkboks} />
                         </Checkbox>

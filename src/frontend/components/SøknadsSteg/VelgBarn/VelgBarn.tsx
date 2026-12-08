@@ -2,7 +2,7 @@ import useModal from '@components/Felleskomponenter/SkjemaModal/useModal';
 import Steg from '@components/Felleskomponenter/Steg/Steg';
 import TekstBlock from '@components/Felleskomponenter/TekstBlock';
 import { useAppContext } from '@context/AppContext';
-import { FormSummary, InlineMessage } from '@navikt/ds-react';
+import { ErrorMessage, FormSummary, InlineMessage } from '@navikt/ds-react';
 import { ESanitySteg } from '@typer/sanity/sanity';
 import type { FC } from 'react';
 
@@ -37,6 +37,7 @@ const VelgBarn: FC = () => {
     const teksterForSteg: IVelgBarnTekstinnhold = tekster()[ESanitySteg.VELG_BARN];
     const { velgBarnTittel, velgBarnGuide, velgBarnListeTittel, kanIkkeBestemmeRettUnder1Aar } = teksterForSteg;
 
+    console.log(skjema);
     return (
         <>
             <Steg
@@ -62,12 +63,21 @@ const VelgBarn: FC = () => {
                             {barn.map(barnet => (
                                 <Barnekort
                                     key={barnet.id}
+                                    visFeilmelding={
+                                        skjema.visFeilmeldinger &&
+                                        skjema.felter.barnMedISøknad.valideringsstatus === 'FEIL'
+                                    }
                                     barn={barnet}
                                     velgBarnCallback={håndterVelgBarnToggle}
                                     barnSomSkalVæreMed={barnSomSkalVæreMed}
                                     fjernBarnCallback={fjernBarn}
                                 />
                             ))}
+                            {skjema.visFeilmeldinger &&
+                                skjema.felter.barnMedISøknad.valideringsstatus === 'FEIL' &&
+                                !!skjema.felter.barnMedISøknad.feilmelding && (
+                                    <ErrorMessage showIcon>{skjema.felter.barnMedISøknad.feilmelding}</ErrorMessage>
+                                )}
                         </FormSummary.Answers>
                     </FormSummary>
                 )}
