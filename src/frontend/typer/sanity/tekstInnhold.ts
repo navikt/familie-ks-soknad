@@ -194,6 +194,7 @@ export interface IHjelpeteksterForInputTekstInnhold {
     datoformatPlaceholder: LocaleRecordBlock;
     velgLandPlaceholder: LocaleRecordBlock;
     manedformatPlaceholder: LocaleRecordBlock;
+    manedformatHjelpetekst: LocaleRecordBlock;
 }
 
 export interface IAlternativeTeksterTekstinnhold {

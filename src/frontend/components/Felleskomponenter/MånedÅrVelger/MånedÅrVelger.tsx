@@ -1,7 +1,7 @@
 import type { ISODateString } from '@common/typer/ISODateString';
 import { useAppContext } from '@context/AppContext';
 import { useSpråkContext } from '@context/SpråkContext';
-import { MonthPicker, useMonthpicker } from '@navikt/ds-react';
+import { BodyShort, MonthPicker, useMonthpicker } from '@navikt/ds-react';
 import type { Felt } from '@navikt/familie-skjema';
 import { ESanitySteg } from '@typer/sanity/sanity';
 import { formatISO, lastDayOfMonth } from 'date-fns';
@@ -51,7 +51,7 @@ export const MånedÅrVelger: FC<MånedÅrVelgerProps> = ({
     const { tekster, plainTekst } = useAppContext();
     const [error, setError] = useState<Feilmelding | undefined>(undefined);
 
-    const { manedformatPlaceholder } = tekster().FELLES.hjelpeteksterForInput;
+    const { manedformatPlaceholder, manedformatHjelpetekst } = tekster().FELLES.hjelpeteksterForInput;
 
     const formateringsfeilmeldinger = tekster()[ESanitySteg.FELLES].formateringsfeilmeldinger;
 
@@ -107,6 +107,7 @@ export const MånedÅrVelger: FC<MånedÅrVelgerProps> = ({
             <MonthPicker.Input
                 {...inputProps}
                 label={label}
+                description={<BodyShort>{plainTekst(manedformatHjelpetekst)}</BodyShort>}
                 placeholder={plainTekst(manedformatPlaceholder)}
                 disabled={disabled}
                 error={

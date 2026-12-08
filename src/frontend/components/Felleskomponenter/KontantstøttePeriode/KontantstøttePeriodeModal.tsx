@@ -143,6 +143,7 @@ export const KontantstøttePeriodeModal: FC<Props> = ({
                     )}
                     senesteValgbareMåned={periodenErAvsluttet ? sisteDagDenneMåneden() : undefined}
                     dagIMåneden={DagIMåneden.SISTE_DAG}
+                    visFeilmeldinger={skjema.visFeilmeldinger}
                     kanIkkeVæreFremtid={periodenErAvsluttet}
                     kanIkkeVæreFortid={!periodenErAvsluttet}
                 />
