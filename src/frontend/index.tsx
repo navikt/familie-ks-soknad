@@ -1,4 +1,5 @@
 import { LocaleType } from '@common/typer/locale';
+import { captureMessage } from '@nais/apm';
 import { awaitDecoratorData } from '@navikt/nav-dekoratoren-moduler';
 import { initApm } from '@utils/apm';
 import { registerAxiosInterceptors } from '@utils/interceptors';
@@ -41,7 +42,7 @@ polyfillLocaledata().then(async () => {
         });
     }
 
-    await awaitDecoratorData();
+    await awaitDecoratorData().catch(feil => captureMessage(feil.message, 'warning'));
 
     const container = document.getElementById('root');
 
