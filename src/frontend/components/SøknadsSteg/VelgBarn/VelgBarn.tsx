@@ -37,7 +37,6 @@ const VelgBarn: FC = () => {
     const teksterForSteg: IVelgBarnTekstinnhold = tekster()[ESanitySteg.VELG_BARN];
     const { velgBarnTittel, velgBarnGuide, velgBarnListeTittel, kanIkkeBestemmeRettUnder1Aar } = teksterForSteg;
 
-    console.log(skjema);
     return (
         <>
             <Steg
