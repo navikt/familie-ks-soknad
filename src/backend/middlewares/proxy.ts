@@ -1,5 +1,4 @@
 import type { ClientRequest } from 'node:http';
-import type { Socket } from 'node:net';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { v4 as uuid } from 'uuid';
@@ -26,10 +25,14 @@ export const doProxy = (targetUrl: string): RequestHandler => {
         secure: true,
         on: {
             proxyReq: restream,
-            error: (err: Error, _req: Request, _res: Response | Socket) => {
-                logger.error({ err }, 'Feil under proxy til apiet');
-            },
         },
+        plugins: [
+            proxyServer => {
+                proxyServer.on('error', err => {
+                    logger.error({ err }, 'Feil under proxy til apiet');
+                });
+            },
+        ],
     });
 };
 
