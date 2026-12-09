@@ -149,4 +149,38 @@ describe('VelgBarn', () => {
 
         expect(checkbox.checked).toBe(true);
     });
+
+    test('Kobler valideringsfeilmeldingen til hvert ugyldig barnvalg', () => {
+        const søknad: DeepPartial<ISøknad> = {
+            søker: {
+                barn: [
+                    {
+                        navn: 'Jens',
+                        ident: '12345',
+                        adressebeskyttelse: false,
+                        borMedSøker: true,
+                        alder: '2 år',
+                    },
+                ],
+            },
+            barnRegistrertManuelt: [],
+        };
+        spyOnUseApp(søknad);
+
+        render(
+            <TestProvidere>
+                <VelgBarn />
+            </TestProvidere>
+        );
+
+        const checkbox = screen.getByRole('checkbox', {
+            name: 'VELG_BARN.soekOmYtelseForBarnetSjekkboks Jens',
+        });
+        act(() => screen.getByRole('button', { name: 'FELLES.navigasjon.gaaVidereKnapp' }).click());
+
+        expect(checkbox).toHaveAttribute('aria-describedby', 'velg-barn-feilmelding');
+        expect(document.getElementById('velg-barn-feilmelding')).toHaveTextContent(
+            'VELG_BARN.maaVelgeEtBarnForAaGaaVidere'
+        );
+    });
 });

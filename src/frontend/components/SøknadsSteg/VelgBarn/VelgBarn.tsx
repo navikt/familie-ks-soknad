@@ -2,7 +2,7 @@ import useModal from '@components/Felleskomponenter/SkjemaModal/useModal';
 import Steg from '@components/Felleskomponenter/Steg/Steg';
 import TekstBlock from '@components/Felleskomponenter/TekstBlock';
 import { useAppContext } from '@context/AppContext';
-import { FormSummary, InlineMessage } from '@navikt/ds-react';
+import { ErrorMessage, FormSummary, InlineMessage } from '@navikt/ds-react';
 import { ESanitySteg } from '@typer/sanity/sanity';
 import type { FC } from 'react';
 
@@ -10,6 +10,7 @@ import Barnekort from './Barnekort/Barnekort';
 import type { IVelgBarnTekstinnhold } from './innholdTyper';
 import LeggTilBarnModal from './LeggTilBarn/LeggTilBarnModal';
 import { NyttBarnKort } from './LeggTilBarn/NyttBarnKort';
+import { VelgBarnFeilmeldingId } from './spørsmål';
 import { useVelgBarn } from './useVelgBarn';
 
 const VelgBarn: FC = () => {
@@ -62,12 +63,23 @@ const VelgBarn: FC = () => {
                             {barn.map(barnet => (
                                 <Barnekort
                                     key={barnet.id}
+                                    visFeilmelding={
+                                        skjema.visFeilmeldinger &&
+                                        skjema.felter.barnMedISøknad.valideringsstatus === 'FEIL'
+                                    }
                                     barn={barnet}
                                     velgBarnCallback={håndterVelgBarnToggle}
                                     barnSomSkalVæreMed={barnSomSkalVæreMed}
                                     fjernBarnCallback={fjernBarn}
                                 />
                             ))}
+                            {skjema.visFeilmeldinger &&
+                                skjema.felter.barnMedISøknad.valideringsstatus === 'FEIL' &&
+                                !!skjema.felter.barnMedISøknad.feilmelding && (
+                                    <ErrorMessage id={VelgBarnFeilmeldingId} showIcon>
+                                        {skjema.felter.barnMedISøknad.feilmelding}
+                                    </ErrorMessage>
+                                )}
                         </FormSummary.Answers>
                     </FormSummary>
                 )}
