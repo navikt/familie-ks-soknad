@@ -48,60 +48,58 @@ export const UtenlandsperiodeOppsummering: FC<UtenlandsperiodeOppsummeringProps>
             : teksterForPersonType.adresseNaatid;
 
     return (
-        <>
-            <PeriodeOppsummering
-                fjernKnappTekst={teksterForPersonType.fjernKnapp}
+        <PeriodeOppsummering
+            fjernKnappTekst={teksterForPersonType.fjernKnapp}
+            tittel={
+                <TekstBlock
+                    block={teksterForPersonType.oppsummeringstittel}
+                    flettefelter={{ antall: nummer.toString() }}
+                />
+            }
+            fjernPeriodeCallback={fjernPeriodeCallback && (() => fjernPeriodeCallback(periode))}
+        >
+            <OppsummeringFelt
+                tittel={<TekstBlock block={teksterForPersonType.periodeBeskrivelse.sporsmal} />}
+                søknadsvar={plainTekst(hentUtenlandsoppholdÅrsak(årsak, teksterForPersonType))}
+            />
+
+            <OppsummeringFelt
                 tittel={
                     <TekstBlock
-                        block={teksterForPersonType.oppsummeringstittel}
-                        flettefelter={{ antall: nummer.toString() }}
+                        block={hentLandSpørsmål(årsak, teksterForPersonType)}
+                        flettefelter={{ barnetsNavn: barn?.navn }}
                     />
                 }
-                fjernPeriodeCallback={fjernPeriodeCallback && (() => fjernPeriodeCallback(periode))}
-            >
-                <OppsummeringFelt
-                    tittel={<TekstBlock block={teksterForPersonType.periodeBeskrivelse.sporsmal} />}
-                    søknadsvar={plainTekst(hentUtenlandsoppholdÅrsak(årsak, teksterForPersonType))}
-                />
+                søknadsvar={landkodeTilSpråk(oppholdsland.svar, valgtLocale)}
+            />
 
+            {oppholdslandFraDato.svar && (
                 <OppsummeringFelt
-                    tittel={
-                        <TekstBlock
-                            block={hentLandSpørsmål(årsak, teksterForPersonType)}
-                            flettefelter={{ barnetsNavn: barn?.navn }}
-                        />
+                    tittel={<TekstBlock block={hentFraDatoSpørsmål(årsak, teksterForPersonType)} />}
+                    søknadsvar={formaterDato(oppholdslandFraDato.svar)}
+                />
+            )}
+
+            {oppholdslandTilDato.svar && (
+                <OppsummeringFelt
+                    tittel={<TekstBlock block={hentTilDatoSpørsmål(årsak, teksterForPersonType)} />}
+                    søknadsvar={formaterDatoMedUkjent(
+                        oppholdslandTilDato.svar,
+                        plainTekst(teksterForPersonType.sluttdatoFremtid.checkboxLabel)
+                    )}
+                />
+            )}
+
+            {adresse.svar && (
+                <OppsummeringFelt
+                    tittel={<TekstBlock block={adresseTekst?.sporsmal} />}
+                    søknadsvar={
+                        adresse.svar === AlternativtSvarForInput.UKJENT
+                            ? plainTekst(adresseTekst?.checkboxLabel)
+                            : adresse.svar
                     }
-                    søknadsvar={landkodeTilSpråk(oppholdsland.svar, valgtLocale)}
                 />
-
-                {oppholdslandFraDato.svar && (
-                    <OppsummeringFelt
-                        tittel={<TekstBlock block={hentFraDatoSpørsmål(årsak, teksterForPersonType)} />}
-                        søknadsvar={formaterDato(oppholdslandFraDato.svar)}
-                    />
-                )}
-
-                {oppholdslandTilDato.svar && (
-                    <OppsummeringFelt
-                        tittel={<TekstBlock block={hentTilDatoSpørsmål(årsak, teksterForPersonType)} />}
-                        søknadsvar={formaterDatoMedUkjent(
-                            oppholdslandTilDato.svar,
-                            plainTekst(teksterForPersonType.sluttdatoFremtid.checkboxLabel)
-                        )}
-                    />
-                )}
-
-                {adresse.svar && (
-                    <OppsummeringFelt
-                        tittel={<TekstBlock block={adresseTekst?.sporsmal} />}
-                        søknadsvar={
-                            adresse.svar === AlternativtSvarForInput.UKJENT
-                                ? plainTekst(adresseTekst?.checkboxLabel)
-                                : adresse.svar
-                        }
-                    />
-                )}
-            </PeriodeOppsummering>
-        </>
+            )}
+        </PeriodeOppsummering>
     );
 };

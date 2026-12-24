@@ -27,28 +27,26 @@ const IdNummerForSøker: FC<Props> = ({ lesevisning = false, skjema, settIdNumme
         erEøsLand
     );
 
-    return idNummerSomMåOppgisFraPerioder ? (
-        <>
-            {idNummerSomMåOppgisFraPerioder.map((landMedPeriodeType, index) => {
-                return (
-                    !!landMedPeriodeType.land && (
-                        <IdNummer
-                            idNummerVerdiFraSøknad={
-                                søker.idNummer.find(verdi => verdi.land === landMedPeriodeType.land)?.idnummer
-                            }
-                            lesevisning={lesevisning}
-                            skjema={skjema}
-                            key={index}
-                            settIdNummerFelter={settIdNummerFelter}
-                            landAlphaCode={landMedPeriodeType.land}
-                            periodeType={landMedPeriodeType.periodeType}
-                            spørsmålDokument={tekster().EØS_FOR_SØKER.idNummer}
-                        />
-                    )
-                );
-            })}
-        </>
-    ) : null;
+    return idNummerSomMåOppgisFraPerioder
+        ? idNummerSomMåOppgisFraPerioder.map((landMedPeriodeType, index) => {
+              return (
+                  !!landMedPeriodeType.land && (
+                      <IdNummer
+                          idNummerVerdiFraSøknad={
+                              søker.idNummer.find(verdi => verdi.land === landMedPeriodeType.land)?.idnummer
+                          }
+                          lesevisning={lesevisning}
+                          skjema={skjema}
+                          key={index}
+                          settIdNummerFelter={settIdNummerFelter}
+                          landAlphaCode={landMedPeriodeType.land}
+                          periodeType={landMedPeriodeType.periodeType}
+                          spørsmålDokument={tekster().EØS_FOR_SØKER.idNummer}
+                      />
+                  )
+              );
+          })
+        : null;
 };
 
 export default IdNummerForSøker;

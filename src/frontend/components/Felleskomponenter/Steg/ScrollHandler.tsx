@@ -8,7 +8,7 @@ export const ScrollHandler: FC = () => {
     const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
     const scrollTilFelt = (): boolean => {
-        const feltId = hash.substr(hash.lastIndexOf('#') + 1);
+        const feltId = hash.substring(hash.lastIndexOf('#') + 1);
         const element = document.getElementById(feltId);
         if (element) {
             element.scrollIntoView();
@@ -52,5 +52,5 @@ export const ScrollHandler: FC = () => {
         return clearTimer;
     }, []);
 
-    return <></>;
+    return null;
 };

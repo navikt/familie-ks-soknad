@@ -4,7 +4,7 @@ import type { Felt } from '@navikt/familie-skjema';
 import type { FC, ReactNode } from 'react';
 
 interface SkjemaFeltInputProps extends TextFieldProps {
-    felt: Felt<any>;
+    felt: Felt<string>;
     visFeilmeldinger: boolean;
     label: ReactNode;
     tilleggsinfo?: ReactNode;

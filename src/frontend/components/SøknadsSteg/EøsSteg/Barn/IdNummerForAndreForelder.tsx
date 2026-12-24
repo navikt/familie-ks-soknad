@@ -30,29 +30,27 @@ const IdNummerForAndreForelder: FC<{
         erEøsLand
     );
 
-    return idNummerSomMåOppgisFraPerioder ? (
-        <>
-            {idNummerSomMåOppgisFraPerioder.map((landMedPeriodeType, index) => {
-                return (
-                    !!landMedPeriodeType.land && (
-                        <IdNummer
-                            key={index}
-                            lesevisning={lesevisning}
-                            idNummerVerdiFraSøknad={
-                                barn.andreForelder?.idNummer.find(verdi => verdi.land === landMedPeriodeType.land)
-                                    ?.idnummer
-                            }
-                            skjema={skjema}
-                            settIdNummerFelter={settIdNummerFelter}
-                            landAlphaCode={landMedPeriodeType.land}
-                            periodeType={landMedPeriodeType.periodeType}
-                            barn={barn}
-                            spørsmålDokument={tekster().EØS_FOR_BARN.idNummerAndreForelder}
-                        />
-                    )
-                );
-            })}
-        </>
-    ) : null;
+    return idNummerSomMåOppgisFraPerioder
+        ? idNummerSomMåOppgisFraPerioder.map((landMedPeriodeType, index) => {
+              return (
+                  !!landMedPeriodeType.land && (
+                      <IdNummer
+                          key={index}
+                          lesevisning={lesevisning}
+                          idNummerVerdiFraSøknad={
+                              barn.andreForelder?.idNummer.find(verdi => verdi.land === landMedPeriodeType.land)
+                                  ?.idnummer
+                          }
+                          skjema={skjema}
+                          settIdNummerFelter={settIdNummerFelter}
+                          landAlphaCode={landMedPeriodeType.land}
+                          periodeType={landMedPeriodeType.periodeType}
+                          barn={barn}
+                          spørsmålDokument={tekster().EØS_FOR_BARN.idNummerAndreForelder}
+                      />
+                  )
+              );
+          })
+        : null;
 };
 export default IdNummerForAndreForelder;

@@ -242,23 +242,22 @@ export const barnISøknadsFormat = (
             flettefelter
         ),
         teksterTilPdf: {
-            ...[
-                tekster.OM_BARNET.opplystAdoptert,
-                tekster.OM_BARNET.opplystBarnOppholdUtenforNorge,
-                tekster.OM_BARNET.opplystFaarHarFaattEllerSoektYtelse,
-                tekster.OM_BARNET.opplystBarnehageplass,
-                tekster.OM_BARNET.barnetsAndreForelder,
-                tekster.OM_BARNET.omBarnetTittel,
-                tekster.OM_BARNET.bosted,
-                tekster.EØS_FOR_BARN.eoesForBarnTittel,
-            ].reduce(
-                (map, sanityDok: LocaleRecordBlock | LocaleRecordString) => ({
-                    ...map,
-                    [sanityDok.api_navn]: tilRestLocaleRecord(sanityDok, {
+            ...Object.fromEntries(
+                [
+                    tekster.OM_BARNET.opplystAdoptert,
+                    tekster.OM_BARNET.opplystBarnOppholdUtenforNorge,
+                    tekster.OM_BARNET.opplystFaarHarFaattEllerSoektYtelse,
+                    tekster.OM_BARNET.opplystBarnehageplass,
+                    tekster.OM_BARNET.barnetsAndreForelder,
+                    tekster.OM_BARNET.omBarnetTittel,
+                    tekster.OM_BARNET.bosted,
+                    tekster.EØS_FOR_BARN.eoesForBarnTittel,
+                ].map((sanityDok: LocaleRecordBlock | LocaleRecordString) => [
+                    sanityDok.api_navn,
+                    tilRestLocaleRecord(sanityDok, {
                         barnetsNavn: barn.navn,
                     }),
-                }),
-                {}
+                ])
             ),
         },
     };
