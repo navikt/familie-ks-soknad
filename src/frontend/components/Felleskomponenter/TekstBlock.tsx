@@ -2,7 +2,7 @@ import type { FlettefeltVerdier } from '@common/typer/kontrakt/generelle';
 import type { LocaleRecordBlock } from '@common/typer/locale';
 import { useSpråkContext } from '@context/SpråkContext';
 import { useTranslateFlettefelt } from '@hooks/useTranslateFlettefelt';
-import { BodyLong, BodyShort, Detail, Heading, Ingress, Label } from '@navikt/ds-react';
+import { BodyLong, BodyShort, Detail, Heading, Label } from '@navikt/ds-react';
 import { PortableText } from '@portabletext/react';
 import { Typografi } from '@typer/common';
 import type { CSSProperties, ReactNode } from 'react';
@@ -48,7 +48,11 @@ export function TypografiWrapper({ typografi, style, children }: Props) {
                 </Heading>
             );
         case Typografi.Ingress:
-            return <Ingress style={style}>{children}</Ingress>;
+            return (
+                <BodyLong size="large" style={style}>
+                    {children}
+                </BodyLong>
+            );
         case Typografi.BodyLong:
             return (
                 <BodyLong as={'p'} style={style} className={styles.bodyLong}>

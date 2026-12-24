@@ -146,7 +146,7 @@ function Steg({ tittel, guide, skjema, gåVidereCallback, vedleggOppsummering, c
                     <div>
                         <Link
                             href={forrigeRoute.path}
-                            variant="action"
+                            data-color="accent"
                             onClick={event => {
                                 event.preventDefault();
                                 håndterTilbake();
@@ -201,7 +201,7 @@ function Steg({ tittel, guide, skjema, gåVidereCallback, vedleggOppsummering, c
                             <Navigeringspanel
                                 onTilbakeCallback={håndterTilbake}
                                 onAvbrytCallback={håndterFortsettSenere}
-                                valideringErOk={skjema && skjema.valideringErOk}
+                                valideringErOk={skjema?.valideringErOk}
                             />
                         )}
                     </VStack>

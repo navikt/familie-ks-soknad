@@ -48,7 +48,7 @@ export const Utbetalingsperiode: FC<Props> = ({
     const teksterForPersontype = tekster().FELLES.modaler.andreUtbetalinger[personType];
     const frittståendeOrdTekster = tekster().FELLES.frittståendeOrd;
 
-    const barnetsNavn = barn && barn.navn;
+    const barnetsNavn = barn?.navn;
 
     return (
         <KomponentGruppe>

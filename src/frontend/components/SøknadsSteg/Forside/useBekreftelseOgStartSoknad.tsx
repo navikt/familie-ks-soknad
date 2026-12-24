@@ -2,7 +2,7 @@ import { useAppContext } from '@context/AppContext';
 import { useEøsContext } from '@context/EøsContext';
 import { useStegContext } from '@context/StegContext';
 import type { ISteg } from '@typer/routes';
-import { type FormEvent, useState } from 'react';
+import { type SubmitEvent, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 export enum BekreftelseStatus {
@@ -12,7 +12,7 @@ export enum BekreftelseStatus {
 }
 
 export const useBekreftelseOgStartSoknad = (): {
-    onStartSøknad: (event: FormEvent) => void;
+    onStartSøknad: (event: SubmitEvent<HTMLFormElement>) => void;
     bekreftelseOnChange: () => void;
     bekreftelseStatus: BekreftelseStatus;
     fortsettPåSøknaden: () => void;
@@ -66,7 +66,7 @@ export const useBekreftelseOgStartSoknad = (): {
         avbrytOgSlettSøknad();
     };
 
-    const onStartSøknad = (event: FormEvent) => {
+    const onStartSøknad = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (bekreftelseStatus === BekreftelseStatus.BEKREFTET) {
             settSøknad({
