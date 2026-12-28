@@ -174,6 +174,7 @@ export const ArbeidsperiodeModal: FC<ArbeidsperiodeModalProps> = ({
                         senesteValgbareMåned={periodenErAvsluttet ? sisteDagDenneMåneden() : undefined}
                         dagIMåneden={DagIMåneden.SISTE_DAG}
                         kanIkkeVæreFremtid={periodenErAvsluttet}
+                        visFeilmeldinger={skjema.visFeilmeldinger}
                         kanIkkeVæreFortid={!periodenErAvsluttet}
                         disabled={skjema.felter.tilDatoArbeidsperiodeUkjent.verdi === ESvar.JA}
                     />
