@@ -3,7 +3,7 @@ import type { ComponentType, FC } from 'react';
 import { Navigate } from 'react-router';
 
 interface RedirectTilStartProps {
-    component: ComponentType<any>;
+    component: ComponentType;
 }
 const RedirectTilStart: FC<RedirectTilStartProps> = ({ component: Component }) => {
     const { sisteUtfylteStegIndex, fåttGyldigKvittering } = useAppContext();

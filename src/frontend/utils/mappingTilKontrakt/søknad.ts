@@ -85,41 +85,37 @@ export const dataISøknadKontraktFormat = (
             .filter(dok => erDokumentasjonRelevant(dok))
             .map(dok => dokumentasjonISøknadFormat(dok, tekster, tilRestLocaleRecord, søknad, plainTekst)),
         teksterTilPdf: {
-            ...Object.values(ESivilstand).reduce(
-                (map, sivilstand) => ({
-                    ...map,
-                    [ESanitySivilstandApiKey[ESivilstand[sivilstand]]]: tilRestLocaleRecord(
-                        fellesTekster.frittståendeOrd[sivilstandTilSanitySivilstandApiKey(sivilstand)]
-                    ),
-                }),
-                {}
+            ...Object.fromEntries(
+                Object.values(ESivilstand).map(sivilstand => [
+                    ESanitySivilstandApiKey[ESivilstand[sivilstand]],
+                    tilRestLocaleRecord(fellesTekster.frittståendeOrd[sivilstandTilSanitySivilstandApiKey(sivilstand)]),
+                ])
             ),
-            ...[
-                tekster.FORSIDE.bekreftelsesboksBroedtekst,
-                tekster.FORSIDE.bekreftelsesboksErklaering,
-                tekster.OM_DEG.soekerAdressesperre,
-                tekster.OM_DEG.ikkeRegistrertAdresse,
-                tekster.OM_DEG.skjermetAdresse,
-                tekster.OM_DEG.omDegTittel,
-                tekster.DIN_LIVSSITUASJON.dinLivssituasjonTittel,
-                tekster.VELG_BARN.registrertMedAdressesperre,
-                tekster.VELG_BARN.velgBarnTittel,
-                tekster.VELG_BARN.registrertPaaAdressenDin,
-                tekster.VELG_BARN.ikkeRegistrertPaaAdressenDin,
-                tekster.OM_BARNA.omBarnaTittel,
-                tekster.EØS_FOR_SØKER.eoesForSoekerTittel,
-                tekster.FELLES.frittståendeOrd.vedlegg,
-                tekster.FELLES.frittståendeOrd.av,
-                tekster.FELLES.frittståendeOrd.soeker,
-                tekster.DOKUMENTASJON.sendtInnTidligere,
-                tekster.DOKUMENTASJON.ingenVedlegg,
-                ...Object.values(ESvar).map(svar => jaNeiSvarTilSpråkId(svar, tekster.FELLES.frittståendeOrd)),
-            ].reduce(
-                (map, sanityDok: LocaleRecordBlock | LocaleRecordString) => ({
-                    ...map,
-                    [sanityDok.api_navn]: tilRestLocaleRecord(sanityDok, {}),
-                }),
-                {}
+            ...Object.fromEntries(
+                [
+                    tekster.FORSIDE.bekreftelsesboksBroedtekst,
+                    tekster.FORSIDE.bekreftelsesboksErklaering,
+                    tekster.OM_DEG.soekerAdressesperre,
+                    tekster.OM_DEG.ikkeRegistrertAdresse,
+                    tekster.OM_DEG.skjermetAdresse,
+                    tekster.OM_DEG.omDegTittel,
+                    tekster.DIN_LIVSSITUASJON.dinLivssituasjonTittel,
+                    tekster.VELG_BARN.registrertMedAdressesperre,
+                    tekster.VELG_BARN.velgBarnTittel,
+                    tekster.VELG_BARN.registrertPaaAdressenDin,
+                    tekster.VELG_BARN.ikkeRegistrertPaaAdressenDin,
+                    tekster.OM_BARNA.omBarnaTittel,
+                    tekster.EØS_FOR_SØKER.eoesForSoekerTittel,
+                    tekster.FELLES.frittståendeOrd.vedlegg,
+                    tekster.FELLES.frittståendeOrd.av,
+                    tekster.FELLES.frittståendeOrd.soeker,
+                    tekster.DOKUMENTASJON.sendtInnTidligere,
+                    tekster.DOKUMENTASJON.ingenVedlegg,
+                    ...Object.values(ESvar).map(svar => jaNeiSvarTilSpråkId(svar, tekster.FELLES.frittståendeOrd)),
+                ].map((sanityDok: LocaleRecordBlock | LocaleRecordString) => [
+                    sanityDok.api_navn,
+                    tilRestLocaleRecord(sanityDok, {}),
+                ])
             ),
         },
         originalSpråk: valgtSpråk,

@@ -201,4 +201,4 @@ export interface IAlternativeTeksterTekstinnhold {
     barneillustrajonAltTekst: LocaleRecordBlock;
 }
 
-export type IMidlertidigeTeksterTekstInnhold = {};
+export type IMidlertidigeTeksterTekstInnhold = Record<string, never>;

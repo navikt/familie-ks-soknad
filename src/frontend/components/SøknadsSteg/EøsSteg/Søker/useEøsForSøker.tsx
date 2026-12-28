@@ -173,13 +173,7 @@ export const useEøsForSøker = (): {
         string
     >({
         felter: {
-            ...idNummerFelter.reduce(
-                (objekt, felt) => ({
-                    ...objekt,
-                    [felt.id]: felt,
-                }),
-                {}
-            ),
+            ...Object.fromEntries(idNummerFelter.map(felt => [felt.id, felt])),
             adresseISøkeperiode,
             arbeidINorge,
             registrerteArbeidsperioder,

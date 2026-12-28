@@ -49,21 +49,15 @@ import {
 import { pipe } from 'ramda';
 
 const strukturerInnholdForSteg = (dokumenter: SanityDokument[], steg: ESanitySteg): Record<string, SanityDokument> =>
-    dokumenter
-        .filter(dok => dok.steg === steg)
-        .reduce((acc, dok) => {
-            return { ...acc, [dok.api_navn]: dok };
-        }, {});
+    Object.fromEntries(dokumenter.filter(dok => dok.steg === steg).map(dok => [dok.api_navn, dok]));
 
 const struktrerInnholdForFelles = (
     dokumenter: SanityDokument[],
     personType?: SanityPersonType
 ): Partial<IFellesTekstInnhold> =>
-    dokumenter
-        .filter(dok => (personType ? dok._type.includes(personType) : dok))
-        .reduce((acc, dok) => {
-            return { ...acc, [dok.api_navn]: dok };
-        }, {});
+    Object.fromEntries(
+        dokumenter.filter(dok => (personType ? dok._type.includes(personType) : dok)).map(dok => [dok.api_navn, dok])
+    );
 
 const dokumenterFiltrertPåPrefix = (dokumenter: SanityDokument[], prefix) =>
     dokumenter.filter(dok => dok._type.includes(prefix));
@@ -252,7 +246,7 @@ export const plainTekstHof =
                         ? pipe(node => node, ...transformedMarks)(child).text
                         : pipe(node => node)(child).text;
                     previousElementIsNonSpan = false;
-                } else if (child._type == 'flettefelt') {
+                } else if (child._type === 'flettefelt') {
                     tekst += flettefeltTilTekst(child.flettefelt, flettefelter, spesifikkLocale);
                 } else {
                     previousElementIsNonSpan = true;

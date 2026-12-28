@@ -678,7 +678,8 @@ export const useOmBarnet = (
                 ...barn.adresse,
                 svar:
                     barn.erFosterbarn.svar === ESvar.JA ||
-                    (barn.borMedAndreForelder.svar === ESvar.JA && andreForelderKanIkkeGiOpplysninger.verdi == ESvar.JA)
+                    (barn.borMedAndreForelder.svar === ESvar.JA &&
+                        andreForelderKanIkkeGiOpplysninger.verdi === ESvar.JA)
                         ? barn.adresse.svar
                         : '',
             },

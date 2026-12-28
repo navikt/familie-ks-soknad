@@ -10,7 +10,7 @@ import {
 
 export const modellVersjonInterceptor: RequestHandler = (req, res, next) => {
     const requestModellVersjon = req.get(modellVersjonHeaderName);
-    const requestModellVersjonInt = Number.parseInt(requestModellVersjon ?? '0');
+    const requestModellVersjonInt = Number.parseInt(requestModellVersjon ?? '0', 10);
     if (!requestModellVersjon || requestModellVersjonInt < modellVersjon) {
         const responsBody: ApiRessurs<ModellMismatchRespons> = {
             data: { modellVersjon },

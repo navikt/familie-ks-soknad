@@ -69,18 +69,16 @@ const Oppsummering: FC = () => {
                     );
                 })}
 
-                <>
-                    {søkerHarEøsSteg && <EøsSøkerOppsummering settFeilAnchors={settFeilAnchors} />}
-                    {barnSomHarEøsSteg.map((barn, index) => {
-                        return (
-                            <EøsBarnOppsummering
-                                key={`om-barnet-eøs-${index}`}
-                                settFeilAnchors={settFeilAnchors}
-                                barn={barn}
-                            />
-                        );
-                    })}
-                </>
+                {søkerHarEøsSteg && <EøsSøkerOppsummering settFeilAnchors={settFeilAnchors} />}
+                {barnSomHarEøsSteg.map((barn, index) => {
+                    return (
+                        <EøsBarnOppsummering
+                            key={`om-barnet-eøs-${index}`}
+                            settFeilAnchors={settFeilAnchors}
+                            barn={barn}
+                        />
+                    );
+                })}
             </VStack>
         </Steg>
     );

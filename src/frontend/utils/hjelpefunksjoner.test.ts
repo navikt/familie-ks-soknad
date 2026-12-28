@@ -32,7 +32,7 @@ describe('hjelpefunksjoner', () => {
             },
         });
 
-        test('Skal returnere true dersom noen felter har valideringsstatus FEIL', () => {
+        test('Skal returnere false dersom ingen felter har valideringsstatus FEIL', () => {
             expect(visFeiloppsummering(mockSkjemaUtenFeil)).toEqual(false);
         });
 
@@ -42,7 +42,7 @@ describe('hjelpefunksjoner', () => {
             },
         });
 
-        test('Skal returnere true dersom noen felter har valideringsstatus FEIL', () => {
+        test('Skal returnere false dersom felt med valideringsstatus FEIL ikke er synlig', () => {
             expect(visFeiloppsummering(mockSkjemaMedUsynligFeltOgFeil)).toEqual(false);
         });
     });
