@@ -48,8 +48,8 @@ importers:
         specifier: 5.0.2
         version: 5.0.2(pino@10.4.0)
       '@portabletext/react':
-        specifier: 8.0.2
-        version: 8.0.2(react@19.3.1)
+        specifier: 8.0.3
+        version: 8.0.3(react@19.3.1)
       '@portabletext/toolkit':
         specifier: 6.1.1
         version: 6.1.1
@@ -786,8 +786,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@portabletext/react@8.0.2':
-    resolution: {integrity: sha512-D825eu342QAQ379bzUXcSR1XGfwRtORsVZaAA86JCKLlShKjELUedzyd0r2B+FBsD4iJsJELKLwTQFglGdL+tw==}
+  '@portabletext/react@8.0.3':
+    resolution: {integrity: sha512-jbY0YJP32by9iDCCNBMkby4Kitr8NlMpltpGUZDHZyFGJBReGTr7Uthi9nufjKH/G/aXl2j0aa8yF9xxHODkig==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19
@@ -4035,7 +4035,7 @@ snapshots:
     dependencies:
       playwright: 1.66.1
 
-  '@portabletext/react@8.0.2(react@19.3.1)':
+  '@portabletext/react@8.0.3(react@19.3.1)':
     dependencies:
       '@portabletext/toolkit': 6.1.1
       '@portabletext/types': 4.0.3
