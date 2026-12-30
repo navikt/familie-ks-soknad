@@ -88,7 +88,7 @@
   },
   "devDependencies": {
     "@axe-core/react": "4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
     "@portabletext/types": "4.0.3",
     "@testing-library/dom": "10.4.2",
@@ -103,7 +103,7 @@
     "@types/react-dom": "19.3.0",
     "@types/react-router": "5.1.20",
     "@vercel/nft": "1.11.23",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "husky": "9.1.7",
     "jsdom": "31.3.0",
     "lint-staged": "17.7.1",
