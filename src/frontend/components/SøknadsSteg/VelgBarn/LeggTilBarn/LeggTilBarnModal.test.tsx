@@ -25,7 +25,7 @@ describe('LeggTilBarnModal', () => {
                 target: { value: 'Svaart' },
             });
             fireEvent.input(modal.getByLabelText('FELLES.modaler.leggTilBarn.foedselsnummerEllerDNummer.sporsmal'), {
-                target: { value: ' 010120 10059 ' },
+                target: { value: ' 014120 08436 ' },
             });
         });
 
@@ -34,7 +34,7 @@ describe('LeggTilBarnModal', () => {
         await waitFor(() => expect(lukkModal).toHaveBeenCalled());
         expect(settSøknad).toHaveBeenCalledWith(
             expect.objectContaining({
-                barnRegistrertManuelt: [expect.objectContaining({ ident: '01012010059' })],
+                barnRegistrertManuelt: [expect.objectContaining({ ident: '01412008436' })],
             })
         );
     });

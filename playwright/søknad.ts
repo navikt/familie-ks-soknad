@@ -7,7 +7,7 @@ export const MELLOMLAGRING_URL = `${BASE_PATH}dokument/soknad/kontantstotte`;
 export const VEDLEGG_URL = `${BASE_PATH}dokument/mapper/familievedlegg`;
 
 // Fra personopplysning.ts
-export const SØKER = { navn: 'Voksen Voksnessen', ident: '23058518298' };
+export const SØKER = { navn: 'Voksen Voksnessen', ident: '23458546096' };
 export const BARN = { navn: 'Barn Barnessen III', ident: '12345678987' };
 
 // Syntetisk fødselsnummer (Tenor) som ikke tilhører en ekte person.
