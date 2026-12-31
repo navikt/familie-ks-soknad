@@ -7,7 +7,7 @@ import { ESivilstand } from '../src/common/typer/kontrakt/generelle';
 import type { ISøkerRespons } from '../src/frontend/typer/person';
 
 const personopplysning: ISøkerRespons = {
-    ident: '23058518298',
+    ident: '23458546096',
     navn: 'Voksen Voksnessen',
     barn: [
         {
